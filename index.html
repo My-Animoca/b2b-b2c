@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyên sâu: Vận hành Mô hình Du học B2B & B2C</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fcfdfd;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin: auto;
+            height: 380px;
+        }
+        .info-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .active-tab {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- Chosen Palette: Professional Slate & Corporate Blue (Slate-50, Blue-600, Sky-400) -->
+    
+    <!-- Application Structure Plan: 
+        Ứng dụng được thiết kế theo cấu trúc "Deep Dive" (Tìm hiểu sâu). 
+        - Phần 1: Navigation Tabs để chuyển đổi giữa mô hình B2C và B2B.
+        - Phần 2: Nội dung chi tiết cho từng mô hình với các sơ đồ tương tác (HTML/CSS) và phân tích quy trình.
+        - Phần 3: Biểu đồ phân tích hiệu quả kinh doanh.
+        - Mục tiêu: Giải thích rõ ràng "Cơ chế vận hành" thay vì chỉ liệt kê dịch vụ.
+    -->
+
+    <!-- Visualization & Content Choices:
+        - B2C Flow: Sử dụng mô hình phễu (Marketing -> Conversion -> Fulfillment).
+        - B2B Structure: Sử dụng mô hình phân tầng (Tiered Structure) để giải thích Master Agent vs Sub-agent.
+        - Revenue Mix: Chart.js Doughnut để so sánh tỷ trọng đóng góp từ 2 nguồn.
+        - Data Clarity: Sử dụng các bảng so sánh đặc tính vận hành để người dùng dễ đối chiếu.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold text-blue-700 tracking-tight uppercase">Phân Tích Vận Hành Du Học</h1>
+                <p class="text-slate-500 text-sm italic">Hệ thống hóa quy trình B2B & B2C chuyên sâu</p>
+            </div>
+            <div class="flex bg-slate-100 p-1 rounded-xl" id="tab-switcher">
+                <button onclick="switchTab('b2c')" id="btn-b2c" class="px-6 py-2 rounded-lg text-sm font-bold transition-all active-tab">MÔ HÌNH B2C</button>
+                <button onclick="switchTab('b2b')" id="btn-b2b" class="px-6 py-2 rounded-lg text-sm font-bold transition-all">MÔ HÌNH B2B</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <!-- SECTION: B2C - TRỰC TIẾP VỚI HỌC SINH -->
+        <section id="section-b2c" class="tab-content">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Chi tiết Hoạt động B2C (Business-to-Consumer)</h2>
+                <p class="text-slate-600 text-lg max-w-3xl">Trong mô hình này, công ty tư vấn đóng vai trò là chuyên gia cố vấn cá nhân. Mục tiêu là tối ưu hóa hồ sơ của học sinh để đạt được kết quả nhập học và Visa tốt nhất.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 info-card">
+                    <div class="text-blue-600 font-bold text-xs uppercase mb-2">Giai đoạn 1</div>
+                    <h3 class="text-xl font-bold mb-3 flex items-center">📣 Thu hút & Marketing</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Cách thức tiếp cận khách hàng tiềm năng (Leads):</p>
+                    <ul class="mt-4 space-y-3">
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">Inbound</span>
+                            <span>SEO blog, hội thảo trực tuyến (Webinar), nội dung chia sẻ kinh nghiệm trên Facebook/TikTok.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">Outbound</span>
+                            <span>Quảng cáo Google Ads, tham gia triển lãm giáo dục tại các trường THPT.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 info-card">
+                    <div class="text-blue-600 font-bold text-xs uppercase mb-2">Giai đoạn 2</div>
+                    <h3 class="text-xl font-bold mb-3 flex items-center">🤝 Tư vấn & Chuyển đổi</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Biến Lead thành khách hàng ký hợp đồng:</p>
+                    <ul class="mt-4 space-y-3">
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">Assessment</span>
+                            <span>Kiểm tra trình độ tiếng Anh, trắc nghiệm tính cách chọn ngành.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">Proposal</span>
+                            <span>Xây dựng 3 phương án: Trường mục tiêu, Trường vừa sức, Trường dự phòng.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 info-card">
+                    <div class="text-blue-600 font-bold text-xs uppercase mb-2">Giai đoạn 3</div>
+                    <h3 class="text-xl font-bold mb-3 flex items-center">⚙️ Thực hiện (Fulfillment)</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Xử lý kỹ thuật và hậu cần:</p>
+                    <ul class="mt-4 space-y-3">
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-bold">Ops</span>
+                            <span>Quản lý thời hạn (Deadlines), chỉnh sửa bài luận (Essays), nộp đơn qua các portal quốc tế.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-bold">Visa</span>
+                            <span>Chứng minh dòng tiền, tài sản, và luyện phỏng vấn tâm lý.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-blue-900 text-white p-8 rounded-3xl shadow-xl">
+                <h3 class="text-2xl font-bold mb-6">Trải nghiệm khách hàng B2C nâng cao</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <p class="text-blue-200 mb-4">Các công ty hàng đầu hiện nay tập trung vào **"Hệ sinh thái giá trị gia tăng"** thay vì chỉ tư vấn hồ sơ:</p>
+                        <div class="space-y-4">
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center shrink-0">🏠</div>
+                                <div>
+                                    <h4 class="font-bold">Hỗ trợ đời sống (Settlement)</h4>
+                                    <p class="text-sm text-blue-200">Tìm nhà, đưa đón sân bay, mở thẻ ngân hàng tại nước bản địa thông qua mạng lưới cộng đồng du học sinh cũ.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center shrink-0">💼</div>
+                                <div>
+                                    <h4 class="font-bold">Định hướng nghề nghiệp</h4>
+                                    <p class="text-sm text-blue-200">Kết nối với các mentor đang làm việc tại nước ngoài để định hướng thực tập ngay từ năm nhất.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/10">
+                        <h4 class="font-bold mb-4 flex items-center">📊 Chỉ số đo lường B2C (KPIs)</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-blue-100">Tỷ lệ chuyển đổi (Lead to Contract)</span>
+                                <span class="font-mono text-yellow-400">10% - 20%</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-blue-100">Tỷ lệ đậu Visa</span>
+                                <span class="font-mono text-yellow-400">> 95%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-100">Chi phí sở hữu khách hàng (CAC)</span>
+                                <span class="font-mono text-yellow-400">5 - 15 triệu VNĐ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: B2B - QUAN HỆ TRƯỜNG & ĐỐI TÁC -->
+        <section id="section-b2b" class="tab-content hidden">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Hoạt động B2B (Business-to-Business) Chuyên sâu</h2>
+                <p class="text-slate-600 text-lg max-w-3xl">Mô hình B2B tập trung vào việc quản trị quan hệ với các trường học (Partnership) và mạng lưới đại lý (Sub-agents). Đây là khâu tạo ra doanh thu bền vững và lợi thế cạnh tranh về thông tin.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4">1. Cơ chế Hoa hồng (Commission Mechanism)</h3>
+                        <p class="text-slate-600 text-sm mb-4">Các công ty không thu phí từ học sinh thường sống nhờ vào tiền hoa hồng từ các trường. Cơ chế thường bao gồm:</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <h4 class="font-bold text-blue-600 mb-1">Standard</h4>
+                                <p class="text-xs text-slate-500">10% - 15% học phí năm đầu. Trả sau khi học sinh hoàn tất đóng học phí và nhập học (Census date).</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <h4 class="font-bold text-blue-600 mb-1">Incentive</h4>
+                                <p class="text-xs text-slate-500">Thưởng thêm (Bonus) nếu vượt chỉ tiêu (ví dụ: đạt trên 20 học sinh/năm cho một tập đoàn giáo dục).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4">2. Quản trị Sub-agent (Đại lý cấp 2)</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-4 bg-blue-50 p-3 rounded-lg">
+                                <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">A</span>
+                                <div class="text-sm"><strong>Aggregators:</strong> Các công ty lớn cung cấp nền tảng công nghệ cho phép Sub-agent nộp hồ sơ.</div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-blue-50 p-3 rounded-lg">
+                                <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">B</span>
+                                <div class="text-sm"><strong>Split Comm:</strong> Chia hoa hồng theo tỷ lệ 70/30 hoặc 80/20 cho Sub-agent.</div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-blue-50 p-3 rounded-lg">
+                                <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">C</span>
+                                <div class="text-sm"><strong>Training:</strong> Master Agent đào tạo kiến thức sản phẩm cho Sub-agent hàng tuần.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-xl font-bold text-slate-800 mb-6">Cấu trúc Liên kết B2B</h3>
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="w-full bg-blue-600 text-white p-4 rounded-xl text-center font-bold">
+                            TRƯỜNG ĐẠI HỌC / TẬP ĐOÀN GIÁO DỤC (NAVITAS, KAPLAN, STUDY GROUP)
+                        </div>
+                        <div class="text-blue-400 text-2xl">⬇</div>
+                        <div class="w-full bg-blue-400 text-white p-4 rounded-xl text-center font-bold">
+                            MASTER AGENT (CÔNG TY TƯ VẤN LỚN)
+                        </div>
+                        <div class="flex justify-between w-full gap-4">
+                            <div class="flex-1 bg-slate-100 p-3 rounded-xl text-center text-xs font-semibold text-slate-600 border border-slate-200">
+                                SUB-AGENT A (Trung tâm Anh ngữ)
+                            </div>
+                            <div class="flex-1 bg-slate-100 p-3 rounded-xl text-center text-xs font-semibold text-slate-600 border border-slate-200">
+                                SUB-AGENT B (Cá nhân tự do)
+                            </div>
+                        </div>
+                        <div class="text-slate-300 text-xl">⬇</div>
+                        <div class="w-full bg-slate-800 text-white p-4 rounded-xl text-center font-bold">
+                            HỌC SINH / SINH VIÊN
+                        </div>
+                    </div>
+                    <p class="mt-6 text-xs text-slate-500 italic">Ghi chú: Mô hình B2B giúp trường học tiếp cận được hàng ngàn học sinh ở các khu vực địa lý khác nhau mà không cần đặt văn phòng đại diện tại mọi tỉnh thành.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA VISUALIZATION SECTION -->
+        <div class="mt-16 bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Phân Tích Tỷ Trọng Doanh Thu & Nguồn Lực</h2>
+                    <p class="text-slate-500">So sánh giá trị đóng góp từ 2 mô hình kinh doanh</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Năm 2024</span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-800">Dự báo 2025</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="chart-container">
+                    <canvas id="businessAnalysisChart"></canvas>
+                </div>
+                <div class="space-y-6">
+                    <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-blue-600">
+                        <h4 class="font-bold text-slate-800">Tương tác hỗ trợ lẫn nhau:</h4>
+                        <p class="text-sm text-slate-600 mt-2">Mô hình B2B cung cấp **nguồn thông tin** (Học bổng mới, chính sách Visa ưu tiên) để mô hình B2C dùng làm **vũ khí bán hàng**. Ngược lại, thành công của B2C giúp tăng **uy tín (Agency Rating)** để công ty ký được các hợp đồng B2B độc quyền hoặc nhận mức hoa hồng cao hơn từ phía trường.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 border border-slate-100 rounded-xl">
+                            <div class="text-2xl font-bold text-blue-600">~70%</div>
+                            <div class="text-xs text-slate-500 uppercase font-bold tracking-wider">Doanh thu từ B2B</div>
+                        </div>
+                        <div class="p-4 border border-slate-100 rounded-xl">
+                            <div class="text-2xl font-bold text-slate-400">~30%</div>
+                            <div class="text-xs text-slate-500 uppercase font-bold tracking-wider">Lợi nhuận từ B2C</div>
+                        </div>
+                    </div>
+
+                    <button class="w-full py-4 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-700 transition-colors shadow-lg">
+                        Tải Báo Cáo Quy Trình Vận Hành (.PDF)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-20 border-t border-slate-200 bg-white py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-slate-400 text-sm">Bản quyền nội dung thuộc Hệ thống Phân tích Giáo dục Quốc tế © 2024</p>
+            <div class="mt-4 flex justify-center gap-6">
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors">Về chúng tôi</a>
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors">Điều khoản dịch vụ</a>
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition-colors">Liên hệ B2B</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            const btns = document.querySelectorAll('#tab-switcher button');
+            
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                if (content.id === `section-${tabId}`) {
+                    content.classList.remove('hidden');
+                }
+            });
+
+            btns.forEach(btn => {
+                btn.classList.remove('active-tab');
+                if (btn.id === `btn-${tabId}`) {
+                    btn.classList.add('active-tab');
+                }
+            });
+
+            // Re-render chart if needed when switching (though hidden by default is fine)
+            if (tabId === 'b2c' || tabId === 'b2b') {
+                // Potential for smooth transition logic here
+            }
+        }
+
+        // Chart Initialization
+        let analysisChart;
+
+        function initChart() {
+            const ctx = document.getElementById('businessAnalysisChart').getContext('2d');
+            
+            analysisChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Marketing', 'Tư vấn (HR)', 'Vận hành hồ sơ', 'Quan hệ Đối tác (B2B)', 'Hậu cần'],
+                    datasets: [
+                        {
+                            label: 'Chi phí đầu tư (%)',
+                            data: [35, 25, 20, 10, 10],
+                            backgroundColor: '#94a3b8',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Tỷ lệ đóng góp lợi nhuận (%)',
+                            data: [15, 30, 10, 40, 5],
+                            backgroundColor: '#2563eb',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 50,
+                            ticks: {
+                                callback: function(value) { return value + '%'; }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            padding: 12,
+                            backgroundColor: '#1e293b'
+                        }
+                    }
+                }
+            });
+        }
+
+        window.onload = function() {
+            initChart();
+        };
+    </script>
+</body>
+</html>
